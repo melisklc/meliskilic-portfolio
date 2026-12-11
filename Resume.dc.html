@@ -71,7 +71,7 @@ a:hover{color:#FFFFFF}
       <div data-m="rsgrid" style="display:grid;grid-template-columns:minmax(0,1fr) 322px;column-gap:93px;row-gap:80px;align-items:start;padding:88px 76px 96px 83px">
 
         <div style="display:contents">
-          <h1 data-m="o1" style="grid-column:1;grid-row:1;align-self:center;margin:0;font-size:96px;line-height:1;font-weight:800;letter-spacing:-.035em;color:#FFFFFF">Melis Kılıç</h1>
+          <div data-m="o1" style="grid-column:1;grid-row:1;align-self:center;display:flex;flex-direction:column;gap:24px"><h1 style="margin:0;font-size:96px;line-height:1;font-weight:800;letter-spacing:-.035em;color:#FFFFFF">Melis Kılıç</h1><p style="margin:0;max-width:820px;font-size:22px;line-height:1.5;color:#D8D4E8;text-wrap:pretty">Product Designer with 4 years of experience building AI-powered apps from 0→1, with hands-on product management and founder experience.</p></div>
           <section data-m="o3" style="grid-column:1;grid-row:2;min-width:0;display:flex;flex-direction:column">
             <div style="padding-bottom:18px;border-bottom:1px solid #2A2850;font-size:20px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#A9A2FF">Experience</div>
             <sc-for list="{{ jobs }}" as="j" hint-placeholder-count="4">
@@ -80,12 +80,12 @@ a:hover{color:#FFFFFF}
                   <div style="font-size:27px;line-height:1.3;color:#FFFFFF"><span style="font-weight:700">{{ j.role }}</span><span style="color:#B7B2D0"> · {{ j.co }}</span></div>
                   <div style="font-size:20px;color:#9C97B5;white-space:nowrap">{{ j.meta }}</div>
                 </div>
-                <div style="font-size:21px;line-height:1.5;color:#9C97B5">{{ j.sub }}</div>
-                <ul style="margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">
+                <sc-if value="{{ j.hasSub }}" hint-placeholder-val="{{ true }}"><div style="font-size:21px;line-height:1.5;color:#A9A2FF">{{ j.sub }}</div></sc-if>
+                <sc-if value="{{ j.hasItems }}" hint-placeholder-val="{{ true }}"><ul style="margin:8px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:12px">
                   <sc-for list="{{ j.items }}" as="it" hint-placeholder-count="3">
                     <li style="display:flex;gap:14px;font-size:21px;line-height:1.55;color:#D8D4E8;text-wrap:pretty"><span style="flex:0 0 6px;width:6px;height:6px;margin-top:13px;margin-left:8px;border-radius:50%;background:#8B7CFF"></span><span>{{ it }}</span></li>
                   </sc-for>
-                </ul>
+                </ul></sc-if>
                 <sc-if value="{{ j.hasStats }}" hint-placeholder-val="{{ false }}">
                   <div style="display:flex;flex-wrap:wrap;gap:10px;margin-top:10px">
                     <sc-for list="{{ j.stats }}" as="s" hint-placeholder-count="3"><span style="padding:10px 18px;border-radius:999px;border:1px solid #2E2A55;background:rgba(107,60,255,.10);font-size:19px;font-weight:600;color:#D9D4FF;white-space:nowrap">{{ s }}</span></sc-for>
@@ -100,6 +100,7 @@ a:hover{color:#FFFFFF}
           <div data-m="o2" style="grid-column:2;grid-row:1;align-self:center;display:flex;flex-direction:column;gap:20px;font-size:22px;color:#F1EEFF">
             <div style="display:flex;align-items:center;gap:16px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A9A2FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1 1"></path><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1-1"></path></svg><span style="white-space:nowrap">Portfolio: <a href="/" style="color:#A9A2FF">meliskilic.co</a></span></div>
             <a href="mailto:mk.meliskilic@gmail.com" style="display:flex;align-items:center;gap:16px;color:#F1EEFF;white-space:nowrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A9A2FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="m4 7 8 6 8-6"></path></svg>mk.meliskilic@gmail.com</a>
+            <a href="https://www.linkedin.com/in/melis-k%C4%B1l%C4%B1%C3%A7-139136188/" target="_blank" rel="noopener" style="display:flex;align-items:center;gap:16px;color:#F1EEFF;white-space:nowrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A9A2FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="3"></rect><path d="M8 10v7M8 7v.01M12 17v-4a2 2 0 0 1 4 0v4M12 10v7"></path></svg>LinkedIn ↗</a>
             <a href="tel:+905533461476" style="display:flex;align-items:center;gap:16px;color:#F1EEFF;white-space:nowrap"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A9A2FF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h3l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v3a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"></path></svg>+90 553 346 1476</a>
           </div>
           <div data-m="o4" style="grid-column:2;grid-row:2;display:flex;flex-direction:column;gap:64px">
@@ -153,16 +154,16 @@ class Component extends DCLogic {
   }
   renderVals() {
     const jobs = [
-      { role: 'Product Designer', co: 'Pitio', meta: 'Istanbul | 2026 – Present', sub: 'AI personal trainer with real-time video coaching.', items: ['Lead end-to-end product design, from early concepts and user flows to interactive prototypes.', 'Design real-time AI coaching interactions, feedback systems and retention mechanics, including habit loops and coach memory.', 'Conduct competitive research and develop product narratives for early-stage positioning and investor discussions.'], stats: [] },
-      { role: 'Co-founder & Product Designer', co: 'Meel', meta: 'Istanbul | 2022 – 2026', sub: 'AI wellness app for healthy living.', items: ['Led end-to-end product design and 0→1 strategy, shaping the product vision, roadmap and OKRs.', 'Led user research, competitor analysis and hypothesis validation to shape the product proposition.', 'Partnered with engineering on PRDs, sprint planning and delivery; iterated through usability testing and A/B experiments.', 'Improved AI assistant experiences through prompt design and RAG optimization; led GTM, ASO and growth initiatives.'], stats: ['2K+ paid users in 3 months', '4.6★ app rating', '+34% trial-to-paid conversion'] },
-      { role: 'AR Operations Lead', co: 'Reef Technology', meta: 'Miami | 2020 – 2022', sub: 'Technology company focused on delivery services.', items: ['Led an 8-person team overseeing sales operations and data across Uber Eats, DoorDash and other platforms.', 'Identified operational inefficiencies across high-volume payment systems (1M+ daily transactions), collaborating with technical teams to improve performance by ~40%.', 'Contributed testing, validation and feedback to the launch of a SaaS financial product.'], stats: [] },
-      { role: 'Financial Operations Associate', co: 'EY', meta: 'Istanbul | 2017 – 2020', sub: 'Accounting and compliance for multinational clients.', items: ['Delivered financial insights to executives, supporting data-driven business decisions.'], stats: [] }
-    ].map(j => ({ ...j, hasStats: j.stats.length > 0 }));
+      { role: 'Product & Design', co: 'Pitio', meta: 'Istanbul | 2026 – Present', sub: 'AI personal trainer with real-time video coaching.', items: ['As the sole designer, own end-to-end product design, from discovery to user flows, UI, prototypes, and the design system.', 'Design conversational AI experiences and characters, including feedback systems and retention mechanics such as habit loops and AI memory.', 'Run AI evaluations across real-world scenarios, assessing exercise recognition, coaching accuracy, and conversational quality.', 'Conduct user and competitive research to shape the roadmap, early-stage positioning, and investor narratives.'], stats: [] },
+      { role: 'Co-founder, Product & Design', co: 'Meel', meta: 'Istanbul | 2022 – 2026', sub: 'AI wellness app for healthy living.', items: ['Led 0→1 product design as the sole designer, shaping roadmap and priorities.', 'Crafted multimodal AI experiences across voice, chat, and camera; improved response quality through prompt design and RAG optimization.', 'Designed the information architecture, user journeys, onboarding, and paywalls, grounded in user research and hypothesis validation.', 'Created the UI, prototypes, and design system; wrote PRDs and drove handoff, sprint planning, and delivery with engineering.', 'Owned the brand identity: logo, website, pitch decks, social, and ad creatives.', 'Ran usability tests and A/B experiments; led monetization, GTM, and ASO.'], stats: ['2K+ paid users in 3 months', '4.6★ app rating', '+34% trial-to-paid conversion'] },
+      { role: 'AR Operations Lead', co: 'Reef Technology', meta: 'Miami | 2020 – 2022', sub: 'Logistics and delivery-tech company.', items: ['Defined core workflows for a new financial SaaS product and, as a power user, partnered with product and engineering on testing, feedback, and launch.', 'Identified operational inefficiencies in payment systems handling 1M+ daily transactions, helping improve performance by ~40%.', 'Led an 8-person sales operations team across Uber Eats and DoorDash.'], stats: [] },
+      { role: 'Financial Operations Associate', co: 'EY', meta: 'Istanbul | 2017 – 2020', sub: '', items: [], stats: [] }
+    ].map(j => ({ ...j, hasStats: j.stats.length > 0, hasSub: !!j.sub, hasItems: j.items.length > 0 }));
     return {
       jobs,
       side: [
-        { title: 'Design', items: ['UI & Interaction Design', 'Prototyping & Design Systems', 'UX & Competitive Research', 'AI Product Design'] },
-        { title: 'Product', items: ['Product Strategy & Growth', 'Planning & Execution', 'Experimentation & Analytics', 'Go-to-Market & ASO'] }
+        { title: 'Design', items: ['UI & Interaction Design', 'Prototyping & Design Systems', 'User & Competitive Research', 'Conversational & Multimodal AI', 'AI-Assisted Design', 'Brand & Visual Identity'] },
+        { title: 'Product', items: ['Product Strategy & Prioritization', 'Roadmapping & Execution', 'Testing & Experimentation', 'Monetization, GTM & ASO'] }
       ],
       training: [['Google UX Design Professional', 'Coursera'], ['Visual Design Guide', 'Interaction Design Foundation'], ['Product Design Workshop', 'Brainster International'], ['AI Product Manager Bootcamp', 'Ayuda LLC'], ['Measuring Metrics for PMs', 'Ayuda LLC']].map(([name, org]) => ({ name, org }))
     };
